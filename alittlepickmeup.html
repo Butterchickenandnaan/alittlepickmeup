@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>a little something</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #987052;
+      color: #38251D;
+      font-family: 'Courier New', monospace;
+    }
+
+    .card {
+      background: #C09A77;
+      border: 1px solid #76543F;
+      border-radius: 12px;
+      padding: 45px 25px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(56, 37, 29, 0.18);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: normal;
+      margin-bottom: 35px;
+      color: #38251D;
+    }
+
+    #phrase {
+      font-family: 'Courier New', monospace;
+      font-size: 18px;
+      line-height: 1.7;
+      margin: 30px 0;
+      min-height: 60px;
+      color: #38251D;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      background: #76543F;
+      color: #F5E8D8;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      padding: 12px 18px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #38251D;
+    }
+
+    .copy {
+      font-size: 20px;
+      padding: 10px 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>a little something</h1>
+
+    <p id="phrase"></p>
+
+    <button onclick="newPhrase()">another one</button>
+
+    <button class="copy" onclick="copyPhrase()" title="Copy phrase">⧉</button>
+  </div>
+
+  <script>
+    const phrases = [
+     "I hope something good happens to you today.",
+  "The world is a little brighter with you in it.",
+  "Take your time. There's no rush.",
+  "Somewhere, something wonderful is waiting.",
+  "You deserve all the little joys in life.",
+  "Everything will find its way eventually.",
+  "It will all be ok.",
+  "You matter.",
+  "And the sun will still rise tomorrow.",
+  "Life finds a way, and so will you.",
+  "You just need time.", 
+  "It does get better.",
+  "You will heal from this.",
+  "You always have tomorrow.",
+  "People would miss you.",
+  "The sun will rise, And you'll get to try again.",
+  "Everyone deserves a good cry once in a while.",
+  "It will get better.",
+  "You don't have to have everything figured out.",
+  "Your favourite memory might not have happened yet.",
+  "You deserve the same kindness you give everyone else.",
+  "There are still so many things you haven't experienced yet.",
+  "The smell of rain on a warm afternoon.",
+  "You are not difficult to love.",
+  "A bad chapter doesn't make a bad story.",
+  "Fresh sheets after a long day.",
+  "Somewhere, a dog is having the best day of its life.",
+  "You haven't met everyone who will love you yet.",
+  "There are beautiful things in ordinary days.",
+  "You are someone's favourite notification."
+  "You deserve a life that feels good to live.",
+  "Somewhere, someone is smiling because of you.",
+  "You are allowed to take up space.",
+  "There is no rush. You're right where you need to be.",
+  "One day, you'll look back and realize how far you've come.",
+  "You make the world a little more interesting.",
+  "It's okay to have days where you don't feel like yourself.",
+  "The little things are still worth celebrating.",
+  "You deserve to be excited about tomorrow.",
+  "There is something lovely about being alive.",
+  "You don't need a reason to be proud of yourself.",
+  "Your existence makes a difference, even in ways you cannot see.",
+  "You are allowed to change your mind.",
+  "Not everything beautiful has to last forever.",
+  "Some of the best moments happen unexpectedly.",
+  "You deserve friendships that feel like sunshine.",
+  "There is still so much magic left to find.",
+  "You are more than your most difficult days.",
+  "Take pictures. You'll want to remember the ordinary days.",
+  "You can miss something and still be glad it's over.",
+  "Your story is still being written.",
+  "You deserve to feel at home wherever you are.",
+  "Maybe something wonderful will happen today.",
+  "You are allowed to be a beginner.",
+  "The world is a little better with you in it.",
+  "Some days, simply existing is enough.",
+  "You don't have to earn your rest.",
+  "There are people you'll meet who will feel like home.",
+  "A little progress is still progress.",
+  "You deserve to be loved without having to ask for it.",
+  "The sun will rise again tomorrow.",
+  "Don't forget how exciting the little things can be.",
+  "You are not a burden for having feelings.",
+  "One day, you'll have a whole collection of memories you haven't made yet.",
+  "It's never too late to find something you love.",
+  "You deserve good things, even on ordinary Tuesdays.",
+  "Somewhere, your future favourite song is waiting to be heard.",
+  "You are doing enough.",
+  "Let yourself enjoy things without feeling guilty.",
+  "There is no such thing as being too old to be excited about little things."
+];
+
+ 
+let shuffledPhrases = [];
+let currentIndex = 0;
+
+function shufflePhrases() {
+  shuffledPhrases = [...phrases];
+
+  for (let i = shuffledPhrases.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffledPhrases[i], shuffledPhrases[j]] =
+      [shuffledPhrases[j], shuffledPhrases[i]];
+  }
+
+  currentIndex = 0;
+}
+
+function newPhrase() {
+  if (currentIndex >= shuffledPhrases.length) {
+    const previousLast = shuffledPhrases[shuffledPhrases.length - 1];
+
+    shufflePhrases();
+
+    if (
+      shuffledPhrases.length > 1 &&
+      shuffledPhrases[0] === previousLast
+    ) {
+      [shuffledPhrases[0], shuffledPhrases[1]] =
+        [shuffledPhrases[1], shuffledPhrases[0]];
+    }
+  }
+
+  document.getElementById("phrase").textContent =
+    shuffledPhrases[currentIndex];
+
+  currentIndex++;
+}
+
+function copyPhrase() {
+  const phrase = document.getElementById("phrase").textContent;
+
+  navigator.clipboard.writeText(phrase).then(() => {
+    const button = document.querySelector(".copy");
+    button.textContent = "✓";
+
+    setTimeout(() => {
+      button.textContent = "⧉";
+    }, 1000);
+  });
+}
+
+shufflePhrases();
+newPhrase();
+
+  </script>
+
+</body>
+</html>
